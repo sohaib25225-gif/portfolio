@@ -240,6 +240,21 @@
   .verify{display:inline-block;margin-top:14px;margin-left:0;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);border:1px solid var(--line);padding:5px 12px;border-radius:20px;transition:border-color .2s,background .2s;}
   .verify:hover{border-color:var(--cyan);background:rgba(227,179,65,.08);}
 
+  /* resources */
+  .res-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start;}
+  .res-card h3{font-size:1.4rem;margin-bottom:10px;}
+  .res-card p{color:var(--muted);font-size:.95rem;}
+  .res-card > div{min-width:0;}
+  .res-steps{margin:18px 0 0;padding-left:20px;color:var(--text);font-size:.92rem;}
+  .res-steps li{margin-bottom:8px;}
+  .res-note{border-left:3px solid var(--cyan);background:rgba(227,179,65,.07);padding:14px 16px;border-radius:0 10px 10px 0;font-size:.88rem;color:var(--text);margin-bottom:18px;}
+  .res-note b{color:var(--cyan);}
+  .codebox{display:flex;align-items:center;gap:10px;background:#0b0b0d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;}
+  .codebox code{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--amber);overflow-x:auto;white-space:nowrap;flex:1;min-width:0;}
+  .codebox button{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;}
+  .codebox button:hover{border-color:var(--cyan);color:var(--cyan);}
+  .res-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:20px;}
+
   /* PROJECTS */
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;}
   .proj-card{
@@ -299,6 +314,7 @@
     .fc1{top:40px;left:0;} .fc2{top:190px;right:0;} .fc3{bottom:96px;left:0;}
     .avatar-initials{font-size:2.6rem;}
     .about-grid{grid-template-columns:1fr;}
+    .res-card{grid-template-columns:1fr;padding:24px;}
     .contact-box{grid-template-columns:1fr;}
     section{padding:80px 6vw;}
   }
@@ -322,6 +338,7 @@
     <li><a href="#learning">Learning</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#resources">Resources</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button class="menu-btn" id="menuBtn">☰</button>
@@ -673,6 +690,38 @@
   </div>
 </section>
 
+<!-- RESOURCES -->
+<section id="resources" data-reveal>
+  <div class="sec-head">
+    <div class="eyebrow">Free Resources</div>
+    <h2>Tools I made for classmates.</h2>
+    <p>Small downloads that save beginners hours of setup.</p>
+  </div>
+  <div class="res-card">
+    <div>
+      <h3>Codex CLI Setup Kit</h3>
+      <p>One download that installs OpenAI's Codex CLI on Windows. No Node.js or npm needed, and it can optionally add Node.js and Git for your projects.</p>
+      <ol class="res-steps">
+        <li>Download the kit and unzip it into any folder.</li>
+        <li>Double-click <b>setup-codex.bat</b> and follow the questions.</li>
+        <li>Open a new terminal in your project folder.</li>
+        <li>Type <b>codex</b> and sign in.</li>
+      </ol>
+      <div class="cta-row" style="margin-top:22px">
+        <a class="btn btn-primary" href="assets/codex-setup-kit.zip" download>Download Setup Kit</a>
+      </div>
+    </div>
+    <div>
+      <div class="res-note"><b>Please note:</b> installing Codex is free, but using it needs a ChatGPT Plus (or higher) plan or an OpenAI API key with credits. Check <a href="https://chatgpt.com/codex" target="_blank" rel="noopener" style="color:var(--cyan)">chatgpt.com/codex</a> for current plans.</div>
+      <div class="res-label">No download? Paste this in PowerShell:</div>
+      <div class="codebox"><code id="codexline">irm https://chatgpt.com/codex/install.ps1 | iex</code><button type="button" data-copy="codexline">Copy</button></div>
+      <div class="res-label">Mac / Linux:</div>
+      <div class="codebox"><code id="codexline2">curl -fsSL https://chatgpt.com/codex/install.sh | sh</code><button type="button" data-copy="codexline2">Copy</button></div>
+      <p style="margin-top:18px;font-size:.82rem">The script is plain text. Open it in Notepad to see exactly what it does. It only runs OpenAI's official installer and, if you agree, installs Node.js and Git with winget.</p>
+    </div>
+  </div>
+</section>
+
 <!-- TESTIMONIAL -->
 <section id="testimonial" data-reveal>
   <div class="contact-box" style="grid-template-columns: 1fr;">
@@ -718,6 +767,16 @@
     const open = navList.style.display === 'flex';
     navList.style.display = open ? 'none' : 'flex';
     navList.style.cssText += 'flex-direction:column; position:absolute; top:64px; right:6vw; background:var(--surface); border:1px solid var(--line); padding:16px 24px; border-radius:10px;';
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-copy'));
+      var text=el?el.textContent:'';
+      var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1500);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){});}
+      else{var r=document.createRange();r.selectNodeContents(el);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');done();}catch(e){}}
+    });
   });
 </script>
 
