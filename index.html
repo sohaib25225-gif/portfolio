@@ -700,11 +700,11 @@
   <div class="res-card">
     <div>
       <h3>Codex CLI Setup Kit</h3>
-      <p>One download that installs OpenAI's Codex CLI on Windows. No Node.js or npm needed, and it can optionally add Node.js and Git for your projects.</p>
+      <p>One download that sets up OpenAI's Codex CLI on Windows. It installs Node.js for you if it is missing, then installs Codex, so beginners do not have to figure out each step.</p>
       <ol class="res-steps">
         <li>Download the kit and unzip it into any folder.</li>
         <li>Double-click <b>setup-codex.bat</b> and follow the questions.</li>
-        <li>Open a new terminal in your project folder.</li>
+        <li>Open a new terminal in your project folder (Command Prompt or PowerShell).</li>
         <li>Type <b>codex</b> and sign in.</li>
       </ol>
       <div class="cta-row" style="margin-top:22px">
@@ -713,11 +713,11 @@
     </div>
     <div>
       <div class="res-note"><b>Please note:</b> installing Codex is free, but using it needs a ChatGPT Plus (or higher) plan or an OpenAI API key with credits. Check <a href="https://chatgpt.com/codex" target="_blank" rel="noopener" style="color:var(--cyan)">chatgpt.com/codex</a> for current plans.</div>
-      <div class="res-label">No download? Paste this in PowerShell:</div>
-      <div class="codebox"><code id="codexline">irm https://chatgpt.com/codex/install.ps1 | iex</code><button type="button" data-copy="codexline">Copy</button></div>
+      <div class="res-label">Already have Node.js 22 or newer? Just run:</div>
+      <div class="codebox"><code id="codexline">npm install -g @openai/codex</code><button type="button" data-copy="codexline">Copy</button></div>
       <div class="res-label">Mac / Linux:</div>
       <div class="codebox"><code id="codexline2">curl -fsSL https://chatgpt.com/codex/install.sh | sh</code><button type="button" data-copy="codexline2">Copy</button></div>
-      <p style="margin-top:18px;font-size:.82rem">The script is plain text. Open it in Notepad to see exactly what it does. It only runs OpenAI's official installer and, if you agree, installs Node.js and Git with winget.</p>
+      <p style="margin-top:18px;font-size:.82rem">The script is plain text. Open it in Notepad to see exactly what it does: it installs Node.js with winget if needed, installs OpenAI's official npm package for Codex, and lets PowerShell run npm tools for your user account only.</p>
     </div>
   </div>
 </section>
