@@ -256,7 +256,7 @@
   .res-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:20px;}
 
   /* PROJECTS */
-  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px;}
   .proj-card{
     background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;
     display:flex;flex-direction:column;justify-content:space-between;min-height:190px;
@@ -665,6 +665,17 @@
       </div>
     </a>
 
+    <a class="proj-card" href="yt-auto/">
+      <div class="proj-top">
+        <h3>YT AUTO — YouTube Video Automation</h3>
+        <span class="proj-link">→</span>
+      </div>
+      <div>
+        <p>AI-powered YouTube video automation pipeline using Gemini, Google Flow, FFmpeg and the YouTube Data API.</p>
+        <div class="stack-row"><span class="stack-tag">Python</span><span class="stack-tag">Gemini API</span><span class="stack-tag">Google Flow</span><span class="stack-tag">FFmpeg</span><span class="stack-tag">YouTube Data API</span></div>
+      </div>
+    </a>
+
   </div>
 </section>
 
@@ -756,10 +767,28 @@
 
 <script>
   const items = document.querySelectorAll('[data-reveal]');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
-  }, {threshold:.15});
-  items.forEach(i=>io.observe(i));
+  const revealVisible = ()=>{
+    items.forEach(el=>{
+      if(!el.classList.contains('visible') && el.getBoundingClientRect().top < window.innerHeight * 0.96){
+        el.classList.add('visible');
+      }
+    });
+  };
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.01});
+    items.forEach(i=>io.observe(i));
+    window.addEventListener('scroll', revealVisible, {passive:true});
+    revealVisible();
+  }else{
+    items.forEach(i=>i.classList.add('visible'));
+  }
 
   const menuBtn = document.getElementById('menuBtn');
   const navList = document.querySelector('nav ul');

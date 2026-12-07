@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — YT AUTO | SOHAIB.dev</title>
+<meta name="description" content="Privacy Policy for YT AUTO, describing OAuth scopes, YouTube Data API v3 usage, local token storage, and data handling practices.">
+<link rel="canonical" href="https://sohaib25225-gif.github.io/portfolio/yt-auto/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy — YT AUTO">
+<meta property="og:description" content="Privacy Policy for YT AUTO covering Google OAuth scopes, YouTube API calls, local storage, and user control.">
+<meta property="og:url" content="https://sohaib25225-gif.github.io/portfolio/yt-auto/privacy/">
+<meta property="og:image" content="https://sohaib25225-gif.github.io/portfolio/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%23e3b341'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a;
+    --surface:#131316;
+    --surface-2:#1b1b20;
+    --line:#2c2a22;
+    --text:#f4efe3;
+    --muted:#a8a190;
+    --cyan:#e3b341;
+    --violet:#ff8a3d;
+    --amber:#f7d774;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--cyan);color:#1a1204;}
+
+  .bg-grid{
+    position:fixed; inset:0; z-index:-2;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:.12;
+    mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 75%);
+  }
+  .glow{
+    position:fixed; z-index:-1; border-radius:50%;
+    filter:blur(120px); opacity:.14; pointer-events:none;
+  }
+  .glow.c1{width:500px;height:500px;background:var(--cyan);top:-150px;left:-100px;}
+  .glow.c2{width:500px;height:500px;background:var(--violet);top:200px;right:-150px;}
+
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(8,8,10,.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.5px;}
+  nav .brand span{color:var(--cyan);}
+  nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;}
+  nav ul li a{font-size:.9rem;color:var(--muted);transition:color .2s;}
+  nav ul li a:hover, nav ul li a.active{color:var(--text);}
+  nav .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:6px;font-size:1rem;cursor:pointer;}
+
+  main{max-width:960px;margin:0 auto;padding:80px 6vw 96px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);
+    letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--cyan);display:inline-block;}
+  .doc-head{margin-bottom:40px;}
+  .doc-head h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;}
+  .doc-head p{color:var(--muted);margin-top:14px;font-size:1rem;max-width:740px;}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .meta-pill{
+    font-family:'JetBrains Mono',monospace;font-size:.74rem;padding:5px 12px;border-radius:20px;
+    background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+  }
+
+  .policy-stack{display:grid;gap:22px;}
+  .policy-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;
+  }
+  .policy-card h2{font-size:1.25rem;margin-bottom:12px;color:var(--text);}
+  .policy-card p{color:var(--muted);font-size:.95rem;margin:0 0 12px;}
+  .policy-card p:last-child{margin-bottom:0;}
+  .policy-card ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.94rem;}
+  .policy-card li{margin-bottom:8px;}
+  .policy-card li:last-child{margin-bottom:0;}
+  .policy-card strong{color:var(--text);}
+  .policy-card code{
+    font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--amber);
+    background:#0b0b0d;border:1px solid var(--line);padding:2px 6px;border-radius:6px;
+    word-break:break-all;
+  }
+  .policy-card a.inline-link{color:var(--cyan);text-decoration:underline;}
+
+  .nav-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+  .btn{
+    padding:12px 22px;border-radius:8px;font-weight:500;font-size:.92rem;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .2s, border-color .2s;
+    border:1px solid var(--line);color:var(--text);
+  }
+  .btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px);}
+
+  footer{
+    text-align:center;padding:34px 6vw;color:var(--muted);font-size:.82rem;
+    border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;
+  }
+  footer .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:10px;}
+  footer .footer-links a{color:var(--cyan);}
+  footer .footer-links a:hover{text-decoration:underline;}
+
+  @media(max-width:860px){
+    nav ul{display:none;}
+    nav ul.open{
+      display:flex;flex-direction:column;position:absolute;top:64px;right:6vw;
+      background:var(--surface);border:1px solid var(--line);padding:16px 24px;border-radius:10px;gap:14px;
+    }
+    nav .menu-btn{display:block;}
+    main{padding:56px 6vw 72px;}
+    .policy-card{padding:22px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow c1"></div>
+<div class="glow c2"></div>
+
+<nav aria-label="Primary navigation">
+  <a class="brand" href="../../">SOHAIB<span>.dev</span></a>
+  <ul id="navList">
+    <li><a href="../">YT AUTO</a></li>
+    <li><a href="./" class="active">Privacy Policy</a></li>
+    <li><a href="../../">Portfolio</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+</nav>
+
+<main>
+  <div class="doc-head">
+    <div class="eyebrow">Privacy Policy · YT AUTO</div>
+    <h1>YT AUTO Privacy Policy</h1>
+    <p>
+      This Privacy Policy describes how <strong>YT AUTO</strong>, developed and operated by Sohaib Ahmad, accesses, uses, and stores data when interacting with Google APIs and the YouTube Data API v3.
+    </p>
+    <div class="meta-row">
+      <span class="meta-pill">Application: YT AUTO</span>
+      <span class="meta-pill">Last Updated: December 7, 2026</span>
+      <span class="meta-pill">Contact: sohaib25225@gmail.com</span>
+    </div>
+  </div>
+
+  <div class="policy-stack">
+    <section class="policy-card">
+      <h2>1. Application Overview &amp; Operator-Only Scope</h2>
+      <p>
+        YT AUTO is currently an <strong>operator-only</strong> local Python command-line automation tool developed and run by Sohaib Ahmad on the operator's own machine. It is not currently offered as a hosted service or public multi-user product for external customers.
+      </p>
+      <p>
+        The website pages hosted at <span class="mono">sohaib25225-gif.github.io/portfolio/yt-auto/</span> are static informational pages only. They do not set cookies, run analytics trackers, or collect form submissions.
+      </p>
+    </section>
+
+    <section class="policy-card">
+      <h2>2. Google OAuth Scopes Requested</h2>
+      <p>When authenticating a configured YouTube channel via Google OAuth 2.0 (<span class="mono">InstalledAppFlow</span> with offline access), YT AUTO requests only the following YouTube Data API v3 scopes:</p>
+      <ul>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.upload</code> — Always requested to upload rendered MP4 video files and submit operator-generated video metadata (title, description, tags, category ID, private status, and scheduled UTC <span class="mono">publishAt</span> timestamp) via <code>youtube.videos().insert</code>.
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.readonly</code> — Requested when a channel configuration includes a target <code>youtube_channel_id</code>, used solely to call <code>youtube.channels().list(part="id", mine=True)</code> to verify that the authorized OAuth token belongs to the configured channel before uploading.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>3. Distinguishing Google User Data from Operator Content</h2>
+      <p>YT AUTO separates data obtained through Google OAuth / YouTube Data API v3 from operator-configured and AI-generated content:</p>
+      <ul>
+        <li><strong>Google OAuth &amp; YouTube User Data:</strong> OAuth 2.0 access and refresh tokens; the authenticated YouTube channel ID(s) returned in memory by <code>channels.list(part="id", mine=True)</code>; and upload response fields returned by <code>videos.insert</code> (<code>video_id</code>, <code>uploadStatus</code>, <code>privacyStatus</code>, and <code>publishAt</code>). YT AUTO does not read YouTube comments, subscribers, analytics, Gmail, Google Drive, or other Google Workspace data.</li>
+        <li><strong>Operator-Configured &amp; Generated Content:</strong> Channel settings defined by the operator in <code>config.json</code> (channel display label, niche, style notes, aspect ratio, shot duration, category ID, publish schedule), previously used topic strings in <code>history.json</code>, generated shot prompts, SEO metadata, and locally rendered MP4 files.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>4. Gemini API &amp; Google Flow Processing</h2>
+      <p>Before any YouTube upload occurs, separate local pipeline modules generate video plans and video clips:</p>
+      <ul>
+        <li><strong>Google Gemini API (<span class="mono">brain.py</span>):</strong> Sends only operator-configured channel parameters (channel name, niche, style notes, aspect ratio, shot count/duration, Shorts title rule), previously used topic strings from <code>history.json</code>, and validation retry error feedback (if a previous response failed schema validation) to the Gemini API using the operator's API key.</li>
+        <li><strong>Google Flow (<span class="mono">flow_generator.py</span>):</strong> Submits only shot-level prompts derived from the Gemini plan (<code>visual_prompt</code>, <code>audio_sfx_dialogue_prompt</code>, and <code>aspect_ratio</code> framing guidance) to the Google Flow web interface via Playwright using a local persistent Chrome browser profile.</li>
+        <li><strong>Strict Isolation of YouTube Data:</strong> No YouTube OAuth tokens and no YouTube-derived Google user data (such as <code>channels.list</code> channel IDs or <code>videos.insert</code> API responses) are sent to the Gemini API, Google Flow, or any external third party.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>5. Local Storage, Plaintext Files &amp; Potential OneDrive Sync</h2>
+      <p>YT AUTO does not operate a remote developer database. All runtime state and credentials are stored in local files under the project directory configured on the operator's machine:</p>
+      <ul>
+        <li><strong>OAuth Credentials &amp; Tokens (<code>credentials/</code>):</strong> Client secret JSON files and per-channel OAuth token files (written via <code>Credentials.to_json()</code>) are stored on local disk as plain JSON without application-level encryption.</li>
+        <li><strong>Environment &amp; Browser Profile (<code>.env</code>, <code>chrome_profile/</code>):</strong> The operator's Gemini API key and Playwright's persistent Chrome cookies/session state for Google Flow are stored locally.</li>
+        <li><strong>Run History, Logs &amp; Media Workspace (<code>history.json</code>, <code>logs/</code>, <code>workspace/</code>):</strong> Local files store used topics, video titles, YouTube video IDs, watch URLs, scheduled publish timestamps, daily execution logs, downloaded shot clips, rendered MP4 files, and lock files.</li>
+        <li><strong>Potential OneDrive Cloud Synchronization:</strong> When the YT AUTO directory is located inside a Microsoft OneDrive-synced folder on Windows, any local project files stored under that directory—including <code>credentials/</code> OAuth tokens, <code>.env</code>, <code>chrome_profile/</code>, <code>history.json</code>, <code>logs/</code>, and <code>workspace/</code> media—may be automatically synchronized to the operator's OneDrive cloud account unless excluded from sync or relocated outside OneDrive.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>6. Data Sharing &amp; Google Limited Use Policy</h2>
+      <p>
+        YT AUTO does not sell, rent, or transfer Google user data or OAuth tokens to third parties, advertisers, or data brokers. YouTube OAuth credentials and YouTube API requests are transmitted only directly between the local YT AUTO client and Google's official OAuth 2.0 / YouTube Data API v3 endpoints.
+      </p>
+      <p>
+        YT AUTO's use and transfer to any other app of information received from Google APIs will adhere to the
+        <a class="inline-link" href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+    </section>
+
+    <section class="policy-card">
+      <h2>7. Data Retention, No Auto-Purge &amp; Access Revocation</h2>
+      <p>
+        YT AUTO does not implement automated scheduled purging or retention-expiry deletion for <code>credentials/</code> token files, <code>chrome_profile/</code>, <code>history.json</code>, daily <code>logs/</code>, or completed <code>workspace/</code> run directories and rendered videos (only temporary intermediate render directories and atomic-write <code>.tmp</code> staging files are cleaned up during execution). Local files remain on disk until manually deleted by the operator.
+      </p>
+      <p>
+        Access granted to YT AUTO can be revoked at any time through Google Account permissions at
+        <a class="inline-link" href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>,
+        alongside manually deleting the corresponding local token JSON files from <code>credentials/</code>.
+      </p>
+    </section>
+
+    <section class="policy-card">
+      <h2>8. Contact</h2>
+      <p>
+        For questions regarding this Privacy Policy or YT AUTO's data practices, contact the developer:
+      </p>
+      <ul>
+        <li><strong>Developer:</strong> Sohaib Ahmad (<a class="inline-link" href="../../">SOHAIB.dev</a>)</li>
+        <li><strong>Email:</strong> <a class="inline-link" href="mailto:sohaib25225@gmail.com">sohaib25225@gmail.com</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="nav-actions">
+    <a class="btn" href="../">← Back to YT AUTO Home</a>
+    <a class="btn" href="../../">Back to SOHAIB.dev Portfolio</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="../">YT AUTO Home</a>
+    <a href="./">Privacy Policy</a>
+    <a href="../../">SOHAIB.dev Portfolio</a>
+    <a href="mailto:sohaib25225@gmail.com">sohaib25225@gmail.com</a>
+  </div>
+  © 2026 Sohaib Ahmad · YT AUTO
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.getElementById('navList');
+  menuBtn?.addEventListener('click', ()=>{
+    const isOpen = navList.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>
+
+</body>
+</html>
