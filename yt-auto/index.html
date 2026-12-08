@@ -95,6 +95,19 @@
   }
 
   .cta-row{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+  .hero-banner{
+    margin:34px 0 0;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--surface);
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+  .hero-banner img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
   .btn{
     padding:13px 24px;border-radius:8px;font-weight:500;font-size:.92rem;
     display:inline-flex;align-items:center;gap:8px;transition:transform .2s, box-shadow .2s, border-color .2s;
@@ -219,6 +232,10 @@
     <a class="btn btn-ghost" href="#oauth">View OAuth Scope Usage</a>
     <a class="btn btn-ghost" href="../">Back to SOHAIB.dev</a>
   </div>
+
+  <figure class="hero-banner">
+    <img src="../assets/yt-auto-banner.png" alt="YT AUTO workflow banner illustrating Gemini topic ideas, Google Flow content planning, FFmpeg video editing, and scheduled YouTube uploads" width="1672" height="941">
+  </figure>
 </section>
 
 <section id="workflow" data-reveal>
