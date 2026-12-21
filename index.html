@@ -323,7 +323,50 @@
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important; transition:none !important;}
   }
+  /* Added: Scoped styles for footer contact & social action strip */
+  .footer-action-strip{
+    margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:.76rem;
+  }
+  .footer-action-strip a{
+    padding:7px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line);
+    color:var(--text);transition:border-color .2s,color .2s,background .2s;
+  }
+  .footer-action-strip a:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(227,179,65,.08);}
+  .footer-action-strip a.footer-cta-link{border-color:rgba(227,179,65,.45);color:var(--cyan);}
+  .footer-action-strip a.footer-cta-link:hover{background:var(--cyan);color:#1a1204;}
 </style>
+<!-- Added: Minimal Person JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sohaib Ahmad",
+  "alternateName": "SOHAIB.dev",
+  "url": "https://sohaib25225-gif.github.io/portfolio/",
+  "jobTitle": "AI Automation & Backend Developer",
+  "telephone": "+92-329-9599201",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+92-329-9599201",
+    "contactType": "inquiries",
+    "url": "https://wa.me/923299599201"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/sohaib-ahmad-181478367",
+    "https://www.facebook.com/sohaib.ahmad.682625",
+    "https://www.instagram.com/sohaibshaheen111/",
+    "https://www.tiktok.com/@sohaib_382"
+  ],
+  "areaServed": [
+    "Peshawar",
+    "Islamabad",
+    "Shabqadar",
+    "Charsadda",
+    "Khyber Pakhtunkhwa"
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -779,6 +822,14 @@
 
 <footer>
   © 2026 Sohaib Ahmad
+  <!-- Added: Direct contact, social profiles, and GBP-tracked portfolio action links -->
+  <div class="footer-action-strip" aria-label="Direct contact and social profiles">
+    <a href="https://wa.me/923299599201" target="_blank" rel="noopener noreferrer">WhatsApp: 0329 9599201</a>
+    <a href="https://www.facebook.com/sohaib.ahmad.682625" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://www.instagram.com/sohaibshaheen111/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.tiktok.com/@sohaib_382" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a class="footer-cta-link" href="https://sohaib25225-gif.github.io/portfolio/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gbp" target="_blank" rel="noopener noreferrer">Official Portfolio ↗</a>
+  </div>
 </footer>
 
 <script>
